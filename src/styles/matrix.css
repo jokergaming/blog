@@ -1,0 +1,57 @@
+.rain { display: none }
+[data-theme=matrix] {
+  color-scheme: dark;
+  --bg: #060c09;
+  --ink: #e4f7e9;
+  --text: #bad0c2;
+  --muted: #91ab9a;
+  --line: #213e2f;
+  --accent: #56ef93;
+  --tint: #0e2118;
+  --orange: var(--accent);
+}
+[data-theme=matrix] ::selection { background: var(--accent); color: var(--bg) }
+[data-theme=matrix] :is(.bar,.hero,.section-title,.more,footer,.back,.end) { font-family: var(--mono) }
+[data-theme=matrix] .brand img { filter: brightness(3) grayscale(1) sepia(1) saturate(4) hue-rotate(85deg) }
+[data-theme=matrix] .brand { font-weight: 600; font-size: 19px }
+[data-theme=matrix] #theme { border-radius: 2px; border-color: #336347 }
+[data-theme=matrix] .hero {
+  background: #050e09;
+  border-radius: 0;
+  border-block: 1px solid var(--line);
+  padding: 0;
+  height: clamp(235px,25vw,296px);
+  display: flex;
+  align-items: center;
+}
+[data-theme=matrix] .rain {
+  display: block;
+  position: absolute;
+  right: 0;
+  width: 59%;
+  height: auto;
+  mask-image: linear-gradient(to right, transparent, black 29%, black 94%, transparent);
+}
+[data-theme=matrix] .hero div { position: relative; top: auto; left: 4% }
+[data-theme=matrix] .hero h1 {
+  font-size: clamp(27px,3.55vw,45px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -.055em;
+  color: var(--accent);
+}
+[data-theme=matrix] .hero i { width: .5em; height: .83em; vertical-align: -.06em; margin-left: .2em }
+[data-theme=matrix] .hero p { margin-top: 18px; font-size: clamp(14px,1.35vw,16px); color: var(--muted) }
+[data-theme=matrix] .feed { width: 100%; margin-top: 36px }
+[data-theme=matrix] .section-title h2 { font-size: 18px; font-weight: 600 }
+[data-theme=matrix] .section-title h2::before { content: '>'; background: none; color: var(--accent); width: auto; height: auto }
+[data-theme=matrix] .cover { border-radius: 0; filter: grayscale(1) sepia(1) hue-rotate(85deg) saturate(2) brightness(.76) }
+[data-theme=matrix] :is(.table-wrap,.prose pre,.mobile-toc) { border-radius: 2px }
+[data-theme=matrix] .prose pre { background: #091710 !important; border: 1px solid var(--line) }
+@media(max-width:680px) {
+  [data-theme=matrix] .hero { display: block; height: auto; padding-top: 25px }
+  [data-theme=matrix] .hero div { position: absolute; top: 25px; left: 0; width: 100%; text-align: center }
+  [data-theme=matrix] .hero h1 { font-size: clamp(21px,7vw,33px) }
+  [data-theme=matrix] .hero p { font-size: clamp(12px,3.45vw,15px); margin-top: 9px }
+  [data-theme=matrix] .rain { position: relative; width: 100%; max-width: 470px; margin: 75px auto 0; transform: translateX(-6%) }
+}

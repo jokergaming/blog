@@ -1,38 +1,41 @@
 ---
 import { render } from 'astro:content';
-import {base, getPosts, repo} from '../../blog';
+import {locale, postPaths, repo} from '../../blog';
 import Layout from '../../layouts/Layout.astro';
 import Meta from '../../components/Meta.astro';
 import '../../styles/post.css';
 
-export async function getStaticPaths() {
-  return (await getPosts()).map(post => ({params: {id: post.id}, props: {post}}));
-}
-const {post} = Astro.props;
+export const getStaticPaths = () => postPaths();
+const {post, en = false, translated} = Astro.props;
+const {home} = locale(en);
+const toc = en ? 'Contents' : '文章目录';
 const {Content, headings} = await render(post);
 const sections = headings.filter(h=>h.depth===2 || h.depth===3);
 const {title, description, cover} = post.data;
 const edit = repo + '/edit/main/' + post.filePath.split('/').map(encodeURIComponent).join('/');
 ---
-<Layout title={title} summary={description} cover={cover} page="post">
+<Layout title={title} summary={description} cover={cover} page="post" en={en}>
   <div class:list={['reading', {single: !sections.length}]}>
     <article>
-      <a class="back" href={base}>← 返回首页</a>
+      <a class="back" href={home}>← {en?"Home":"返回首页"}</a>
       <h1>{title}</h1>
-      <Meta data={post.data}/>
-      {sections.length>0 && <details class="mobile-toc"><summary>文章目录</summary>
+      <Meta data={post.data} en={en}/>
+      {en && !translated && <p>This post is available in Chinese only.</p>}
+      {sections.length>0 && <details class="mobile-toc"><summary>{toc}</summary>
         {sections.map(h=><a class={'level'+h.depth} href={'#'+h.slug}>{h.text}</a>)}
       </details>}
-      <div class="prose"><Content/></div>
-      <div class="end"><a href={edit}>在 GitHub 上编辑</a><a href="#top">返回顶部 ↑</a></div>
+      <div class="prose" lang={en && translated ? "en" : "zh-CN"}><Content/></div>
+      <div class="end"><a href={edit}>{en?"Edit on GitHub":"在 GitHub 上编辑"}</a><a href="#top">{en?"Back to top":"返回顶部"} ↑</a></div>
     </article>
     {sections.length>0 && <aside>
-      <nav aria-label="文章目录"><strong>文章目录</strong>
+      <nav aria-label={toc}><strong>{toc}</strong>
         {sections.map(h=><a class={'level'+h.depth} href={'#'+h.slug}>{h.text}</a>)}
       </nav>
     </aside>}
   </div>
   <script>
+    const en = document.documentElement.lang === 'en';
+    const copy = en ? 'Copy' : '复制';
     for (const table of document.querySelectorAll('.prose table')) {
       const scroll = document.createElement('div');
       scroll.className = 'table-wrap';
@@ -41,13 +44,13 @@ const edit = repo + '/edit/main/' + post.filePath.split('/').map(encodeURICompon
     }
     for (const pre of document.querySelectorAll('.prose pre')) {
       const button = document.createElement('button');
-      button.textContent = '复制';
+      button.textContent = copy;
       button.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(pre.textContent || '');
-          button.textContent = '已复制';
-        } catch { button.textContent = '请手动复制' }
-        setTimeout(() => {button.textContent = '复制'}, 1800);
+          button.textContent = en ? 'Copied' : '已复制';
+        } catch { button.textContent = en ? 'Copy manually' : '请手动复制' }
+        setTimeout(() => {button.textContent = copy}, 1800);
       });
       const frame = document.createElement('div');
       frame.className = 'snippet';

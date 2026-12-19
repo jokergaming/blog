@@ -1,0 +1,77 @@
+<canvas class="rain" width="1200" height="560" aria-hidden="true"></canvas>
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('.rain')!;
+  const ctx = canvas.getContext('2d')!;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const glyphs = '0123456789ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ<>+=:';
+  // Match the pixel cat in the masthead. Each cell is a block of four glyphs.
+  const mask = [
+    ' #              # ',
+    ' ##            ## ',
+    ' ###          ### ',
+    ' #.##        ##.# ',
+    ' #..##########..# ',
+    ' ################ ',
+    ' ################ ',
+    '##################',
+    '####  ######  ####',
+    '####@@######@@####',
+    '####@@######@@####',
+    '####  ##++##  ####',
+    ' ################ ',
+    '   ############   ',
+    '     ########     ',
+  ];
+  let seed = 73;
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const columns = Array.from({length: 75}, () => ({
+    chars: Array.from({length: 35}, () => glyphs[Math.floor(random() * glyphs.length)]),
+    start: random() * 48, speed: 0.35 + random() * 0.75, length: 10 + random() * 23,
+    strength: 0.25 + random() * 0.75,
+  }));
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = 'bold 16px monospace';
+  let tick = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    columns.forEach(({chars, start, speed, length, strength}, x) => {
+      const head = Math.floor(start + speed * tick) % 48;
+      for (let y = 0; y < chars.length; y++) {
+        const tail = (head + 48 - y) % 48;
+        const light = Math.max(0, 1 - tail / length) ** 2 * strength;
+        const cell = mask[Math.floor((y-3)/2)]?.[Math.floor((x-24)/2)];
+        const px = x * 16 + 8, py = y * 16 + 8;
+        if (cell === '@' || cell === '+') {
+          ctx.fillStyle = cell === '@' ? '#d0ffe3' : '#54fa9c';
+          ctx.fillRect(px-7,py-7,14,14);
+          continue;
+        }
+        const face = cell === '#';
+        const intensity = face ? 0.55 + light * 0.42 + (y%2)*0.1 : 0.045 + light * 0.66;
+        if (face) {
+          ctx.fillStyle = 'rgba(15,114,54,.13)';
+          ctx.fillRect(px-8,py-8,16,16);
+        }
+        if (tail === 0 && !motion.matches) chars[y] = glyphs[Math.floor(random() * glyphs.length)];
+        ctx.fillStyle = tail === 0 ? `rgba(191,255,200,${intensity})` : `rgba(44,255,125,${intensity})`;
+        ctx.fillText(chars[y],px,py);
+      }
+    });
+    tick++;
+  }
+  let timer: number | undefined;
+  let visible = false;
+  function sync() {
+    window.clearInterval(timer);
+    if (!visible || document.hidden) return;
+    draw();
+    if (!motion.matches) timer = window.setInterval(draw, 150);
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(canvas);
+  motion.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+</script>

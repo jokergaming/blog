@@ -1,50 +1,71 @@
 ---
 import '../styles/site.css';
+import '../styles/matrix.css';
 import Icon from '../components/Icon.astro';
-import {base, name, description, repo} from '../blog';
-const {title, summary, page, cover} = Astro.props;
+import {base, name, locale, repo} from '../blog';
+const {title, summary, page, cover, en = false} = Astro.props;
+const {home, description, lang} = locale(en);
+const path = Astro.url.pathname.slice(home.length);
+const alternate = locale(!en);
 const heading = title ? title + ' · ' + name : name;
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang={lang} data-theme="matrix">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{heading}</title>
   <meta name="description" content={summary || description} />
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="alternate" hreflang="zh-CN" href={new URL(base + path, Astro.site)} />
+  <link rel="alternate" hreflang="en" href={new URL(base + 'en/' + path, Astro.site)} />
   <meta property="og:title" content={heading} />
   <meta property="og:description" content={summary || description} />
   <meta property="og:type" content={page === 'post' ? 'article' : 'website'} />
-  <meta property="og:image" content={new URL(base + (cover || 'day.png'), Astro.site)} />
+  <meta property="og:image" content={new URL(base + (cover || 'night.png'), Astro.site)} />
   <link rel="icon" href={base + 'cat.svg'} type="image/svg+xml" />
-  <link rel="alternate" type="application/rss+xml" title={name} href={base+'rss.xml'} />
+  <link rel="alternate" type="application/rss+xml" title={name} href={home+'rss.xml'} />
   <script is:inline>
-    let mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    try { mode = localStorage.getItem('blog-theme') || mode } catch {}
-    document.documentElement.dataset.theme = mode;
+    try {
+      const mode = localStorage.getItem('blog-theme');
+      if (['light','dark','matrix'].includes(mode)) document.documentElement.dataset.theme = mode;
+    } catch {}
   </script>
 </head>
 <body id="top">
   <header class="bar wrap">
-    <a href={base} class="brand"><img width="36" height="34" src={base+'cat.svg'} alt="" />jokergaming</a>
-    <nav aria-label="主导航">
-      <a aria-current={page==='home'?'page':undefined} href={base}>首页</a>
-      <a aria-current={page==='archive'?'page':undefined} href={base+'archive/'}>归档</a>
-      <a href="https://github.com/jokergaming" aria-label="GitHub" title="GitHub"><Icon icon="github" size={22}/></a>
-      <button id="theme" aria-label="切换明暗主题" title="切换明暗主题">
-        <span class="day"><Icon icon="moon" size={21}/></span>
-        <span class="night"><Icon icon="sun" size={21}/></span>
-      </button>
+    <a href={home} class="brand" aria-label={name}><img width="36" height="34" src={base+'cat.svg'} alt="" /><span>jokergaming</span></a>
+    <nav aria-label={en?'Main navigation':'主导航'}>
+      <a aria-current={page==='home'?'page':undefined} href={home}>{en?'Home':'首页'}</a>
+      <a aria-current={page==='archive'?'page':undefined} href={home+'archive/'}>{en?'Archive':'归档'}</a>
+      <a href="https://github.com/jokergaming" aria-label="GitHub" title="GitHub"><Icon icon="github" size={21}/></a>
+      <a class="language" href={alternate.home+path} lang={alternate.lang} hreflang={alternate.lang}
+        aria-label={en?'切换到中文':'Switch to English'}>{en?'中文':'EN'}</a>
+      <label class="theme-picker">
+        <select id="theme" aria-label={en?'Theme':'选择主题'}>
+          <option value="matrix">{en?'Matrix':'矩阵'}</option>
+          <option value="light">{en?'Day':'湖畔晨光'}</option>
+          <option value="dark">{en?'Night':'湖畔夜色'}</option>
+        </select>
+      </label>
     </nav>
   </header>
   <main class="wrap"><slot /></main>
-  <footer class="wrap"><span>© {new Date().getFullYear()} jokergaming</span><a href={repo}>博客源码 <Icon icon="github" size={16}/></a></footer>
+  <footer class="wrap"><span>© {new Date().getFullYear()} jokergaming</span><a href={repo}>{en?'Source':'博客源码'} <Icon icon="github" size={16}/></a></footer>
   <script>
-    document.querySelector('#theme')?.addEventListener('click', () => {
-      const root = document.documentElement;
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('blog-theme', root.dataset.theme) } catch {}
+    const theme = document.querySelector<HTMLSelectElement>('#theme')!;
+    const root = document.documentElement;
+    theme.value = root.dataset.theme!;
+    theme.addEventListener('change', () => {
+      root.dataset.theme = theme.value;
+      try { localStorage.setItem('blog-theme', theme.value) } catch {}
+    });
+    window.addEventListener('pageshow', () => {
+      try {
+        const saved = localStorage.getItem('blog-theme');
+        if (saved && ['light','dark','matrix'].includes(saved)) root.dataset.theme = saved;
+      } catch {}
+      theme.value = root.dataset.theme!;
     });
   </script>
 </body>

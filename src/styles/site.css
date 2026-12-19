@@ -46,16 +46,14 @@ button { cursor: pointer; padding: 0; border: 0; background: none; color: inheri
 .bar { height: 96px }
 .brand { font-size: 22px; letter-spacing: -.8px; font-weight: 780; gap: 11px }
 [data-theme=dark] .brand img { filter: drop-shadow(0 0 1.5px #b3d7da) }
-.bar nav { gap: 30px; font-weight: 550 }
+.bar nav { gap: clamp(12px,2vw,26px); font-weight: 550 }
 .bar nav a[aria-current] { color: var(--accent); position: relative }
 .bar nav a[aria-current]::after { content: ""; position: absolute; left: 15%; width: 70%; bottom: -6px; height: 3px; background: currentColor }
-#theme { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--tint) }
-#theme span { line-height: 0 }
-[data-theme=dark] .day, :root:not([data-theme=dark]) .night { display: none }
+:root:not([data-theme=light]) .day, :root:not([data-theme=dark]) .night { display: none }
 .hero { position: relative; overflow: hidden; border-radius: 16px; background: var(--tint) }
 .hero img { width: 100%; height: auto; image-rendering: pixelated; vertical-align: top }
 .hero div { position: absolute; left: 6%; top: 11% }
-.hero h1 { font-size: clamp(30px, 3.65vw, 46px); letter-spacing: -1.5px; font-weight: 800 }
+.hero h1 { font-size: clamp(24px, 3.55vw, 44px); letter-spacing: -1.5px; font-weight: 800 }
 .hero i { display: inline-block; width: .43em; height: .12em; background: var(--orange); margin-left: .15em }
 .hero p { margin-top: 6px; color: var(--text); font-size: clamp(14px, 1.45vw, 18px) }
 .feed { margin: 48px auto 68px; width: 91% }
@@ -91,7 +89,6 @@ footer.wrap { font-size: 14px; color: var(--muted); padding-block: 23px; border-
   .brand { font-size: 17px; gap: 6px }
   .brand img { width: 28px; height: auto }
   .bar nav { gap: clamp(10px,3.7vw,23px); font-size: 14px }
-  #theme { width: 30px; height: 30px }
   .hero { background: #e6f5ee; padding-top: 104px; border-radius: 12px }
   [data-theme=dark] .hero { background: #19223d }
   .hero div { top: 18px; left: 6% }
@@ -107,4 +104,13 @@ footer.wrap { font-size: 14px; color: var(--muted); padding-block: 23px; border-
   .entry h3 { font-size: clamp(19px,5vw,21px) }
   .entry p { font-size: 15px }
 }
-@media(max-width: 365px) { .bar nav a[aria-label=GitHub] { display: none } }
+@media(max-width: 540px) {
+  .brand span { display: none }
+  .bar nav { gap: clamp(10px,3.2vw,17px) }
+}
+@media(max-width: 380px) { .bar nav a[aria-label=GitHub] { display: none } }
+.language { font: 600 14px var(--mono) }
+.theme-picker { position: relative; color: var(--accent) }
+.theme-picker::after { content: ""; position: absolute; right: 12px; top: 40%; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none }
+#theme { line-height: 1.4; font-family: inherit; font-size: 14px; appearance: none; padding: 6px 26px 6px 10px; background: var(--tint); color: inherit; border: 1px solid var(--line); border-radius: 6px; cursor: pointer }
+@supports (field-sizing: content) { #theme { field-sizing: content } }

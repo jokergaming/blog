@@ -1,19 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import {getPosts,postUrl,formatDate} from '../blog';
-const posts = await getPosts();
-const year = post => formatDate(post.data.date).slice(0,4);
+import {getPosts,locale,formatDate} from '../blog';
+const {en = false} = Astro.props;
+const {postUrl} = locale(en);
+const posts = await getPosts(en);
+const year = entry => formatDate(entry.post.data.date).slice(0,4);
 const years = [...new Set(posts.map(year))];
 ---
-<Layout title="归档" page="archive">
+<Layout title={en?'Archive':'归档'} page="archive" en={en}>
   <div class="archive">
-    <h1>文章归档</h1>
+    <h1>{en?'Archive':'文章归档'}</h1>
     {years.map(y=><section>
       <h2>{y}</h2>
-      {posts.filter(post=>year(post)===y).map(({id,data})=>
+      {posts.filter(entry=>year(entry)===y).map(({id,post: {data}, translated})=>
         <a href={postUrl(id)}>
           <time>{formatDate(data.date).slice(5)}</time>
-          <strong>{data.draft && '草稿 · '}{data.title}</strong>
+          <strong>{data.draft && (en?'Draft · ':'草稿 · ')}{en && !translated && '[中文] '}{data.title}</strong>
         </a>)}
     </section>)}
   </div>

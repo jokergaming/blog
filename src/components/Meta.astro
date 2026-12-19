@@ -5,6 +5,6 @@ const {date,tags,draft} = Astro.props.data;
 ---
 <div class="meta">
   <time datetime={formatDate(date)}><Icon icon="calendar" size={15}/>{formatDate(date)}</time>
-  {draft && <strong>草稿</strong>}
+  {draft && <strong>{Astro.props.en?'Draft':'草稿'}</strong>}
   {tags.map(tag=><span>#{tag}</span>)}
 </div>

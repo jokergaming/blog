@@ -1,6 +1,12 @@
-# Joker 的开发笔记
+# jokergaming’s blog
 
 [博客首页](https://jokergaming.github.io/blog/) · [归档](https://jokergaming.github.io/blog/archive/) · [RSS](https://jokergaming.github.io/blog/rss.xml) · [发布记录](https://github.com/jokergaming/blog/actions/workflows/pages.yml)
+
+## 主题和语言
+
+导航栏可选矩阵、湖畔晨光、湖畔夜色。首次访问默认使用矩阵，浏览器会记住你选择的主题。系统开启减少动态效果后，字符雨会静止。
+
+点 EN 或中文可在当前页面切换语言。中文首页沿用 `/blog/`，英文首页为 `/blog/en/`。要为文章增加英文版，在 `src/content/posts/en/` 下创建同名 Markdown 文件，翻译标题、摘要和正文，保留原日期。没有译文时，英文页面会标注并展示中文原文。
 
 ## 在线写文章
 

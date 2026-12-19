@@ -1,0 +1,6 @@
+---
+import Post from '../../posts/[...id].astro';
+import { postPaths } from '../../../blog';
+export const getStaticPaths = () => postPaths(true);
+---
+<Post {...Astro.props} />
