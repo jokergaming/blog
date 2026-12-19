@@ -14,7 +14,6 @@
 [data-theme=matrix] :is(.bar,.hero,.section-title,.more,footer,.back,.end) { font-family: var(--mono) }
 [data-theme=matrix] .brand img { filter: brightness(3) grayscale(1) sepia(1) saturate(4) hue-rotate(85deg) }
 [data-theme=matrix] .brand { font-weight: 600; font-size: 19px }
-[data-theme=matrix] #theme { border-radius: 2px; border-color: #336347 }
 [data-theme=matrix] .hero {
   background: #050e09;
   border-radius: 0;

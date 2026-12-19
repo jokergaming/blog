@@ -2,6 +2,7 @@
 import '../styles/site.css';
 import '../styles/matrix.css';
 import Icon from '../components/Icon.astro';
+import ThemeSwitch from '../components/ThemeSwitch.astro';
 import {base, name, locale, repo} from '../blog';
 const {title, summary, page, cover, en = false} = Astro.props;
 const {home, description, lang} = locale(en);
@@ -41,32 +42,10 @@ const heading = title ? title + ' · ' + name : name;
       <a href="https://github.com/jokergaming" aria-label="GitHub" title="GitHub"><Icon icon="github" size={21}/></a>
       <a class="language" href={alternate.home+path} lang={alternate.lang} hreflang={alternate.lang}
         aria-label={en?'切换到中文':'Switch to English'}>{en?'中文':'EN'}</a>
-      <label class="theme-picker">
-        <select id="theme" aria-label={en?'Theme':'选择主题'}>
-          <option value="matrix">{en?'Matrix':'矩阵'}</option>
-          <option value="light">{en?'Day':'湖畔晨光'}</option>
-          <option value="dark">{en?'Night':'湖畔夜色'}</option>
-        </select>
-      </label>
+      <ThemeSwitch en={en} />
     </nav>
   </header>
   <main class="wrap"><slot /></main>
   <footer class="wrap"><span>© {new Date().getFullYear()} jokergaming</span><a href={repo}>{en?'Source':'博客源码'} <Icon icon="github" size={16}/></a></footer>
-  <script>
-    const theme = document.querySelector<HTMLSelectElement>('#theme')!;
-    const root = document.documentElement;
-    theme.value = root.dataset.theme!;
-    theme.addEventListener('change', () => {
-      root.dataset.theme = theme.value;
-      try { localStorage.setItem('blog-theme', theme.value) } catch {}
-    });
-    window.addEventListener('pageshow', () => {
-      try {
-        const saved = localStorage.getItem('blog-theme');
-        if (saved && ['light','dark','matrix'].includes(saved)) root.dataset.theme = saved;
-      } catch {}
-      theme.value = root.dataset.theme!;
-    });
-  </script>
 </body>
 </html>

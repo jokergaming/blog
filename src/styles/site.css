@@ -110,7 +110,3 @@ footer.wrap { font-size: 14px; color: var(--muted); padding-block: 23px; border-
 }
 @media(max-width: 380px) { .bar nav a[aria-label=GitHub] { display: none } }
 .language { font: 600 14px var(--mono) }
-.theme-picker { position: relative; color: var(--accent) }
-.theme-picker::after { content: ""; position: absolute; right: 12px; top: 40%; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none }
-#theme { line-height: 1.4; font-family: inherit; font-size: 14px; appearance: none; padding: 6px 26px 6px 10px; background: var(--tint); color: inherit; border: 1px solid var(--line); border-radius: 6px; cursor: pointer }
-@supports (field-sizing: content) { #theme { field-sizing: content } }
