@@ -46,6 +46,9 @@ const heading = title ? title + ' · ' + name : name;
     </nav>
   </header>
   <main class="wrap"><slot /></main>
-  <footer class="wrap"><span>© {new Date().getFullYear()} jokergaming</span><a href={repo}>{en?'Source':'博客源码'} <Icon icon="github" size={16}/></a></footer>
+  <footer class="wrap">
+    <span>© {new Date().getFullYear()} jokergaming</span>
+    <a href={repo} aria-label={en?'Source':'博客源码'}><Icon icon="github" size={16}/></a>
+  </footer>
 </body>
 </html>
