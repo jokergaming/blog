@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Meta from '../components/Meta.astro';
+import {base, name, description, getPosts, postUrl} from '../blog';
+const posts = await getPosts();
+---
+<Layout page="home">
+  <div class="hero">
+    <img class="day" src={base+'day.png'} width="530" height="146" alt="" />
+    <img class="night" src={base+'night.png'} width="530" height="146" alt="" />
+    <div><h1>{name}<i></i></h1><p>{description}</p></div>
+  </div>
+  <section class="feed">
+    <div class="section-title"><h2>最新文章</h2><a href={base+'rss.xml'}><Icon icon="rss" size={16}/>RSS 订阅</a></div>
+    {posts.slice(0,10).map(({id, data}) => (
+      <article>
+        <a class="entry" href={postUrl(id)}>
+          <div>
+            <Meta data={data}/>
+            <h3>{data.title}</h3>
+            {data.description && <p>{data.description}</p>}
+            <span class="more">阅读全文 <Icon icon="arrow" size={17}/></span>
+          </div>
+          {data.cover && <img class="cover" src={base+data.cover} alt="" />}
+        </a>
+      </article>
+    ))}
+    {posts.length>10 && <a class="more" href={base+'archive/'}>全部文章 <Icon icon="arrow"/></a>}
+  </section>
+</Layout>

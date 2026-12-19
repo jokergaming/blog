@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+import {formatDate} from '../blog';
+const {date,tags,draft} = Astro.props.data;
+---
+<div class="meta">
+  <time datetime={formatDate(date)}><Icon icon="calendar" size={15}/>{formatDate(date)}</time>
+  {draft && <strong>草稿</strong>}
+  {tags.map(tag=><span>#{tag}</span>)}
+</div>

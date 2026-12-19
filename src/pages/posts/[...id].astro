@@ -1,0 +1,66 @@
+---
+import { render } from 'astro:content';
+import {base, getPosts, repo} from '../../blog';
+import Layout from '../../layouts/Layout.astro';
+import Meta from '../../components/Meta.astro';
+import '../../styles/post.css';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map(post => ({params: {id: post.id}, props: {post}}));
+}
+const {post} = Astro.props;
+const {Content, headings} = await render(post);
+const sections = headings.filter(h=>h.depth===2 || h.depth===3);
+const {title, description, cover} = post.data;
+const edit = repo + '/edit/main/' + post.filePath.split('/').map(encodeURIComponent).join('/');
+---
+<Layout title={title} summary={description} cover={cover} page="post">
+  <div class:list={['reading', {single: !sections.length}]}>
+    <article>
+      <a class="back" href={base}>← 返回首页</a>
+      <h1>{title}</h1>
+      <Meta data={post.data}/>
+      {sections.length>0 && <details class="mobile-toc"><summary>文章目录</summary>
+        {sections.map(h=><a class={'level'+h.depth} href={'#'+h.slug}>{h.text}</a>)}
+      </details>}
+      <div class="prose"><Content/></div>
+      <div class="end"><a href={edit}>在 GitHub 上编辑</a><a href="#top">返回顶部 ↑</a></div>
+    </article>
+    {sections.length>0 && <aside>
+      <nav aria-label="文章目录"><strong>文章目录</strong>
+        {sections.map(h=><a class={'level'+h.depth} href={'#'+h.slug}>{h.text}</a>)}
+      </nav>
+    </aside>}
+  </div>
+  <script>
+    for (const table of document.querySelectorAll('.prose table')) {
+      const scroll = document.createElement('div');
+      scroll.className = 'table-wrap';
+      table.before(scroll);
+      scroll.append(table);
+    }
+    for (const pre of document.querySelectorAll('.prose pre')) {
+      const button = document.createElement('button');
+      button.textContent = '复制';
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.textContent || '');
+          button.textContent = '已复制';
+        } catch { button.textContent = '请手动复制' }
+        setTimeout(() => {button.textContent = '复制'}, 1800);
+      });
+      const frame = document.createElement('div');
+      frame.className = 'snippet';
+      pre.before(frame);
+      frame.append(pre,button);
+    }
+    const headings = Array.from(document.querySelectorAll<HTMLElement>('.prose h2,.prose h3'));
+    const links = document.querySelectorAll('aside a');
+    function markSection(){
+      const current = headings.findLastIndex(h => h.getBoundingClientRect().top <= 80);
+      links.forEach((a,i) => a.classList.toggle('active', i===current));
+    }
+    markSection();
+    window.addEventListener('scroll', markSection, {passive:true});
+  </script>
+</Layout>

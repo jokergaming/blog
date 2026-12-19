@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {getPosts,postUrl,formatDate} from '../blog';
+const posts = await getPosts();
+const year = post => formatDate(post.data.date).slice(0,4);
+const years = [...new Set(posts.map(year))];
+---
+<Layout title="归档" page="archive">
+  <div class="archive">
+    <h1>文章归档</h1>
+    {years.map(y=><section>
+      <h2>{y}</h2>
+      {posts.filter(post=>year(post)===y).map(({id,data})=>
+        <a href={postUrl(id)}>
+          <time>{formatDate(data.date).slice(5)}</time>
+          <strong>{data.draft && '草稿 · '}{data.title}</strong>
+        </a>)}
+    </section>)}
+  </div>
+</Layout>

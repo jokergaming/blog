@@ -1,0 +1,46 @@
+.reading { display: grid; grid-template-columns: minmax(0,1fr) 242px; gap: 4%; border-top: 1px solid var(--line); padding: 32px 0 68px }
+.reading.single { display: block; max-width: 790px; margin: auto }
+.reading article { min-width: 0 }
+.reading h1 { text-wrap: balance; line-height: 1.4; font-size: clamp(26px,3.1vw,38px); margin: 22px 0 14px; letter-spacing: -.6px }
+.back,.end { color: var(--accent); font-size: 15px }
+.end { padding-top: 22px; border-top: 1px solid var(--line); margin-top: 44px; display: flex; justify-content: space-between }
+aside nav { position: sticky; top: 32px; margin-top: 62px; max-height: 88vh; overflow: auto }
+aside strong { display: block; margin-bottom: 16px }
+aside a,.mobile-toc a { display: block; border-left: 2px solid var(--line); font-size: 14px; padding: 6px 0 6px 15px; color: var(--muted) }
+aside .level3,.mobile-toc .level3 { padding-left: 28px; font-size: 13px }
+aside .active { color: var(--accent); border-color: currentColor; font-weight: bold }
+.mobile-toc { display: none }
+.prose { color: var(--text); font-size: 17px; line-height: 1.95; margin-top: 32px; overflow-wrap: anywhere; text-wrap: pretty }
+.prose p,.prose pre,.prose ul,.prose ol,.table-wrap { margin: 1.1em 0 }
+.prose h2,.prose h3,.prose strong { color: var(--ink) }
+.prose h2,.prose h3 { line-height: 1.45; scroll-margin-top: 24px }
+.prose h2 { margin: 1.9em 0 .7em; font-size: 1.55em }
+.prose h3 { margin: 1.6em 0 .6em; font-size: 1.22em }
+.prose li { margin: .52em 0 }
+.prose ul,.prose ol { padding-left: 1.5em }
+.prose li::marker,.prose a { color: var(--accent) }
+.prose a { text-decoration: underline; text-underline-offset: 4px }
+.prose blockquote { border-left: 4px solid var(--accent); margin-inline: 0; padding-left: 1em }
+.prose img { max-width: 100%; height: auto }
+.prose code { font: .89em/1.75 var(--mono) }
+.prose :not(pre)>code { background: var(--tint); color: var(--accent); padding: .14em .32em; border-radius: 4px; box-decoration-break: clone }
+.prose pre { padding: 36px 20px 18px; border-radius: 10px; overflow: auto; line-height: 1.6 }
+.snippet { position: relative }
+.snippet button { position: absolute; top: 6px; right: 14px; font-size: 13px; color: #b5d9cd }
+.table-wrap { overflow-x: auto; border-radius: 9px; border: 1px solid var(--line) }
+table { width: 100%; border-collapse: collapse; font-size: .93em; line-height: 1.75 }
+th,td { text-align: left; padding: 11px 16px }
+th { background: var(--tint); color: var(--ink) }
+td { border-top: 1px solid var(--line) }
+td:first-child { width: 32% }
+@media(max-width: 920px) {
+  .reading { display: block; max-width: 760px; margin-inline: auto; padding-top: 22px }
+  .prose { font-size: 16px; margin-top: 20px }
+  aside { display: none }
+  .mobile-toc { display: block; margin: 22px 0; padding: 12px 16px; background: var(--tint); border-radius: 8px }
+  summary { cursor: pointer }
+  .mobile-toc[open] summary { margin-bottom: 12px }
+  th,td { padding: 9px }
+  table:has(th:nth-child(3)) { min-width: 480px }
+  .prose pre { padding-inline: 14px }
+}
