@@ -32,11 +32,11 @@ draft: false
 
 ## 本地预览和发布
 
-建议用 Node.js 24 LTS 最新补丁版或 26。第一次进入仓库或依赖更新后运行 `npm ci`。
+建议用 Node.js 24 LTS 最新补丁版或 26，pnpm 版本由 `package.json` 的 `packageManager` 指定。第一次进入仓库或依赖更新后运行 `pnpm install --frozen-lockfile`。
 
 ```sh
-npm run new -- terminal-notes "终端使用笔记"
-npm run dev
+pnpm run new terminal-notes "终端使用笔记"
+pnpm run dev
 ```
 
 打开 [本地预览](http://localhost:4321/blog/)，编辑 `src/content/posts/terminal-notes.md`，保存后页面会自动更新。新文章默认带有 `draft: true`，仅在开发预览时展示。**公开仓库里的草稿源码仍然可见。** 私人草稿请留在本地。
@@ -44,7 +44,7 @@ npm run dev
 发布前把 `draft` 改成 `false`，确认日期并检查构建。日期用于排序，不会定时发布。
 
 ```sh
-npm run build
+pnpm run build
 git add src/content/posts/terminal-notes.md
 git commit -m "发布终端使用笔记"
 git push origin main
